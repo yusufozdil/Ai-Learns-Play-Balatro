@@ -3,6 +3,8 @@ A reinforcement learning agent that plays a **Balatro-style poker roguelike** fr
 finish (blind selection, playing hands, shop, booster packs), trained entirely in a fast,
 headless Rust re-implementation of the game's rules.
 
+**Trained model:** [yus-e/ai-learns-balatro on Hugging Face](https://huggingface.co/yus-e/ai-learns-balatro)
+
 The agent is a single network organised as a *council*: a shared "game reader" encoder, a
 recurrent strategy memory carried across phases, and one expert head per decision phase. All
 experts optimise **one shared reward**, so they cooperate rather than compete.
@@ -16,7 +18,7 @@ experts optimise **one shared reward**, so they cooperate rather than compete.
 
 ## Results
 
-Best model: `final200` (PPO, 200M environment steps, ~2M parameters). Evaluated on a fixed
+Best model: [`final200`](https://huggingface.co/yus-e/ai-learns-balatro) (PPO, 200M environment steps, ~2M parameters). Evaluated on a fixed
 **10,000-game holdout** set of seeds never used in training, Red Deck, deterministic policy,
 a run counts as won after beating the Ante 8 boss:
 
@@ -78,7 +80,8 @@ cargo run --release -p balatro-core --bin eval_agents
 
 ### Evaluate the trained model
 
-Download `final200.pt` from the [Releases](../../releases) page, then:
+Download `final200.pt` from [Hugging Face](https://huggingface.co/yus-e/ai-learns-balatro) or the
+[Releases](../../releases) page, then:
 
 ```bash
 uv run --no-sync python scripts/evaluate.py --checkpoint final200.pt --set holdout --stake white
